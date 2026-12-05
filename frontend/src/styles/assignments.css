@@ -1,0 +1,131 @@
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header p{
+    color:#666;
+}
+
+.add-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    background:#1F1F1F;
+    color:white;
+
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#C8102E;
+}
+
+.filters{
+
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+
+}
+
+.filters input,
+.filters select{
+
+    padding:10px 15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    min-width:220px;
+
+}
+
+.table-card{
+
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#1F1F1F;
+    color:white;
+    padding:15px;
+
+}
+
+td{
+
+    padding:15px;
+    border-bottom:1px solid #eee;
+
+}
+
+tr:hover{
+
+    background:#f7f7f7;
+
+}
+
+.status{
+
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+.active{
+
+    background:#D7F5DD;
+    color:#0B9444;
+
+}
+
+.returned{
+
+    background:#E3F2FD;
+    color:#1565C0;
+
+}
+
+td button{
+
+    border:none;
+    margin-right:8px;
+    padding:8px;
+    border-radius:6px;
+    cursor:pointer;
+
+}
+
+.view{
+
+    background:#17A2B8;
+    color:white;
+
+}
+
+.edit{
+
+    background:#FFC107;
+    color:white;
+
+}

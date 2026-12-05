@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIMS Phone Tracker (test)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #C8102E; color: #fff; }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 6px 0; font-size: 14px; }
+  label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 14px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; border: none; border-radius: 8px; font-size: 15px; }
+  button { width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 8px;
+           background: #1F1F1F; color: #fff; font-size: 16px; }
+  #status { margin-top: 16px; padding: 12px; background: rgba(0,0,0,.25); border-radius: 8px; font-size: 14px; line-height: 1.6; }
+  #log { margin-top: 12px; font-size: 12px; font-family: monospace; white-space: pre-wrap; max-height: 220px; overflow: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Amref AIMS: phone tracker (test)</h1>
+  <p>Keep this page open and the screen on. Your location is sent every 10 seconds.</p>
+
+  <label for="key">Device key</label>
+  <input id="key" placeholder="e.g. 3.abcdef..." autocomplete="off" autocapitalize="off" />
+
+  <button id="toggle">Start sending location</button>
+
+  <div id="status">Not started.</div>
+  <div id="log"></div>
+</main>
+
+<script>
+  const SEND_EVERY_MS = 10000;
+  const keyEl = document.getElementById("key");
+  const btn = document.getElementById("toggle");
+  const statusEl = document.getElementById("status");
+  const logEl = document.getElementById("log");
+
+  let watchId = null;
+  let lastPos = null;
+  let lastSent = 0;
+  let sentCount = 0;
+  let timer = null;
+  let wakeLock = null;
+
+  try { keyEl.value = localStorage.getItem("deviceKey") || ""; } catch {}
+
+  function log(msg) {
+    const t = new Date().toLocaleTimeString();
+    logEl.textContent = `${t}  ${msg}\n` + logEl.textContent;
+  }
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  async function send() {
+    if (!lastPos) return;
+    const key = keyEl.value.trim();
+    const body = {
+      latitude: lastPos.coords.latitude,
+      longitude: lastPos.coords.longitude,
+      accuracyMeters: lastPos.coords.accuracy
+    };
+    try {
+      const res = await fetch("/api/telemetry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Device-Key": key },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 202) {
+        sentCount++;
+        lastSent = Date.now();
+        setStatus(`Sending. ${sentCount} location(s) sent.\nLast: ${body.latitude.toFixed(5)}, ${body.longitude.toFixed(5)} (accuracy ${Math.round(body.accuracyMeters)} m)`);
+        log(`sent OK (${Math.round(body.accuracyMeters)} m)`);
+      } else if (res.status === 401) {
+        setStatus("The device key was rejected. Check it, or generate a new one.");
+        log("401 invalid key");
+      } else {
+        setStatus(`Server answered ${res.status}.`);
+        log(`server ${res.status}: ${await res.text()}`);
+      }
+    } catch (e) {
+      setStatus("Could not reach the server. Check the tunnel and that the backend is running.");
+      log("network error: " + e.message);
+    }
+  }
+
+  async function keepAwake() {
+    try { wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+  }
+
+  function start() {
+    const key = keyEl.value.trim();
+    if (!key.includes(".")) { setStatus("Enter the device key first (it looks like 3.xxxxxxxx)."); return; }
+    try { localStorage.setItem("deviceKey", key); } catch {}
+    if (!("geolocation" in navigator)) { setStatus("This browser has no location support."); return; }
+
+    setStatus("Waiting for a GPS fix. Tap Allow if the browser asks for location.");
+    watchId = navigator.geolocation.watchPosition(
+      (pos) => { lastPos = pos; },
+      (err) => { setStatus("Location error: " + err.message); log("geo error " + err.code); },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
+    );
+    timer = setInterval(send, SEND_EVERY_MS);
+    keepAwake();
+    btn.textContent = "Stop";
+    log("started");
+  }
+
+  function stop() {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    clearInterval(timer);
+    watchId = null; timer = null; lastPos = null;
+    try { wakeLock && wakeLock.release(); } catch {}
+    btn.textContent = "Start sending location";
+    setStatus("Stopped.");
+    log("stopped");
+  }
+
+  btn.addEventListener("click", () => (watchId === null ? start() : stop()));
+
+  // Screen lock releases the wake lock; ask again when the page returns
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && watchId !== null) keepAwake();
+  });
+</script>
+</body>
+</html>

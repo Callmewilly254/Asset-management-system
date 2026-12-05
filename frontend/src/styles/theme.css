@@ -1,0 +1,23 @@
+:root {
+    /* Amref website colors */
+    --primary: #C8102E;
+    --primary-dark: #A30D26;
+    --primary-light: #FDECEF;
+
+    --secondary: #1F1F1F;
+    --secondary-light: #3A3A3A;
+
+    --success: #2E7D32;
+    --warning: #F9A825;
+    --danger: #D32F2F;
+
+    --background: #F5F7FA;
+    --surface: #FFFFFF;
+
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+
+    --border: #E5E7EB;
+    --shadow: 0 4px 12px rgba(0, 0, 0, .08);
+    --radius: 12px;
+}

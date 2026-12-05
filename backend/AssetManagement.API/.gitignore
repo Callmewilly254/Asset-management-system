@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+.vs/
+# Build artifacts (anywhere in the repo)
+**/bin/
+**/obj/
+
+# Frontend
+**/node_modules/
+frontend/dist/
+frontend/.env
+
+# Editor/OS
+.vs/
+*.user

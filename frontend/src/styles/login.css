@@ -1,0 +1,85 @@
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--primary);   /* Amref red */
+}
+
+/* No white box: the form sits directly on the red, like the portal */
+.login-card {
+    width: 440px;
+    max-width: 90%;
+    background: transparent;
+    padding: 20px;
+    box-shadow: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+
+/* The "Amref" text becomes the logo, turned white for the red background */
+.login-card h1 {
+    font-size: 0;
+    height: 90px;
+    margin: 0;
+    background: url("../assets/logo.png") center / contain no-repeat;
+    filter: brightness(0) invert(1);
+}
+
+.login-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #F2C200;   /* gold line under the heading */
+}
+
+.login-card p {
+    color: rgba(255, 255, 255, .9);
+    margin: 0;
+}
+
+.login-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+/* Dark Sign in button, like the portal */
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: var(--secondary);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: var(--secondary-light);
+}

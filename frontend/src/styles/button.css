@@ -1,0 +1,21 @@
+.primary-btn{
+
+background:var(--primary);
+
+color:white;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:8px;
+
+transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+background:var(--primary-dark);
+
+}

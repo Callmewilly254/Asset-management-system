@@ -1,0 +1,21 @@
+/* Page titles in Amref red */
+h1,
+h2 {
+    color: #C8102E !important;
+}
+
+/* Table headers: red background, white text */
+table th,
+table thead th {
+    background: #C8102E !important;
+    color: #fff !important;
+}
+
+/* Keep the login page as it is (white text on red) */
+.login-card h2 {
+    color: #fff !important;
+}
+.assets-form-actions .table-btn, .crud-form-actions .table-btn.secondary { background: #e5e7eb; color: #222; border: 1px solid #cfd3d9; }
+
+.main-content { background: #c8102e; }
+.main-content h1 { color: #ffffff; }
